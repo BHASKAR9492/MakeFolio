@@ -1,48 +1,32 @@
-<?php
+<?php include('../includes/header.php'); ?>
 
-session_start();
-require '../db.php';
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
 
-if($_SERVER['REQUEST_METHOD'] == 'POST') {
+            <div class="card shadow p-4">
+                <h2 class="text-center mb-4">Signup</h2>
 
-    $fullname = trim($_POST['fullname']);
-    $email = trim($_POST['email']);
-    $password = trim($_POST['password']);
-    $contact = trim($_POST['contact']);
-    $gender = trim($_POST['gender']);
+                <form action="process_signup.php" method="POST">
+                    <input type="text" name="fullname" class="form-control mb-3" placeholder="Full Name" required>
 
-    if(empty($fullname) || empty($email) || empty($password)) {
-        die("All fields required");
-    }
+                    <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
 
-    $check = $conn->prepare("SELECT id FROM users WHERE email=?");
-    $check->execute([$email]);
+                    <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
 
-    if($check->rowCount() > 0) {
-        die("Email already exists");
-    }
+                    <input type="text" name="contact" class="form-control mb-3" placeholder="Contact" required>
 
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+                    <select name="gender" class="form-control mb-3">
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
 
-    $stmt = $conn->prepare("
-        INSERT INTO users(fullname,email,password,contact,gender)
-        VALUES(?,?,?,?,?)
-    ");
+                    <button class="btn btn-danger w-100">Signup</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
-    if($stmt->execute([
-        $fullname,
-        $email,
-        $hashedPassword,
-        $contact,
-        $gender
-    ])) {
-
-        header("Location: ../index.php");
-        exit;
-
-    } else {
-        echo "Signup Failed";
-    }
-}
-
-?>
+<?php include('../includes/footer.php'); ?>

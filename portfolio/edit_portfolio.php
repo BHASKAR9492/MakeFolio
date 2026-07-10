@@ -1,73 +1,102 @@
 <?php
-
 require '../includes/auth_check.php';
 require '../db.php';
 
-$userId = $_SESSION['user_id'];
+$id=(int)$_GET['id'];
+$user_id=$_SESSION['user_id'];
 
-$stmt = $conn->prepare("
-    SELECT * FROM portfolios
-    WHERE user_id=?
-");
+$result=mysqli_query($conn,
+"SELECT * FROM portfolios
+WHERE id='$id'
+AND user_id='$user_id'");
 
-$stmt->execute([$userId]);
+if(mysqli_num_rows($result)==0){
+die("Portfolio not found.");
+}
 
-$portfolio = $stmt->fetch(PDO::FETCH_ASSOC);
+$row=mysqli_fetch_assoc($result);
 
+include('../includes/header.php');
 ?>
-
-<!DOCTYPE html>
-
-<html>
-
-<head>
-
-    <title>Edit Portfolio</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-</head>
-
-<body>
 
 <div class="container mt-5">
 
-    <h2>Edit Portfolio</h2>
+<div class="card shadow p-4">
 
-    <form action="update_portfolio.php"
-          method="POST">
+<h2>Edit Portfolio</h2>
 
-        <input type="hidden"
-               name="id"
-               value="<?php echo $portfolio['id']; ?>">
+<form action="update_portfolio.php" method="POST">
 
-        <input type="text"
-               name="title"
-               class="form-control mb-3"
-               value="<?php echo $portfolio['title']; ?>">
+<input type="hidden"
+name="id"
+value="<?php echo $row['id']; ?>">
 
-        <textarea name="bio"
-                  class="form-control mb-3"><?php echo $portfolio['bio']; ?></textarea>
+<input
+type="text"
+name="name"
+class="form-control mb-3"
+value="<?php echo htmlspecialchars($row['name']); ?>"
+required>
 
-        <textarea name="skills"
-                  class="form-control mb-3"><?php echo $portfolio['skills']; ?></textarea>
+<textarea
+name="about"
+class="form-control mb-3"
+rows="4"><?php echo htmlspecialchars($row['about']); ?></textarea>
 
-        <textarea name="projects"
-                  class="form-control mb-3"><?php echo $portfolio['projects']; ?></textarea>
+<textarea
+name="purpose"
+class="form-control mb-3"
+rows="4"><?php echo htmlspecialchars($row['purpose']); ?></textarea>
 
-        <textarea name="education"
-                  class="form-control mb-3"><?php echo $portfolio['education']; ?></textarea>
+<textarea
+name="projects"
+class="form-control mb-3"
+rows="4"><?php echo htmlspecialchars($row['projects']); ?></textarea>
 
-        <button class="btn btn-primary">
+<textarea
+name="skills"
+class="form-control mb-3"
+rows="4"><?php echo htmlspecialchars($row['skills']); ?></textarea>
 
-            Update Portfolio
+<textarea
+name="education"
+class="form-control mb-3"
+rows="4"><?php echo htmlspecialchars($row['education']); ?></textarea>
 
-        </button>
+<input
+type="text"
+name="contact"
+class="form-control mb-3"
+value="<?php echo htmlspecialchars($row['contact']); ?>">
 
-    </form>
+<label>Theme Color</label>
+
+<input
+type="color"
+name="theme_color"
+class="form-control mb-4"
+value="<?php echo htmlspecialchars($row['color']); ?>">
+
+<button
+type="submit"
+name="update"
+class="btn btn-success">
+
+Update Portfolio
+
+</button>
+
+<a href="../dashboard.php"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
 
 </div>
 
-</body>
-</html>
+</div>
+
+<?php include('../includes/footer.php'); ?>

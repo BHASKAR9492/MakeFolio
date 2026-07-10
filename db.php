@@ -1,21 +1,12 @@
 <?php
-
 $host = "localhost";
-$dbname = "portfolio_db";
-$username = "root";
+$user = "root";
 $password = "";
+$database = "portfolio_db";
 
-try {
-    $conn = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8",
-        $username,
-        $password
-    );
+$conn = mysqli_connect($host, $user, $password, $database);
 
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-} catch(PDOException $e) {
-    die("Connection Failed : " . $e->getMessage());
+if (!$conn) {
+    die("Database Connection Failed: " . mysqli_connect_error());
 }
-
 ?>

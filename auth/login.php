@@ -1,32 +1,22 @@
-<?php
+<?php include('../includes/header.php'); ?>
 
-session_start();
-require '../db.php';
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
 
-if($_SERVER['REQUEST_METHOD'] == 'POST') {
+            <div class="card shadow p-4">
+                <h2 class="text-center mb-4">Login</h2>
 
-    $email = trim($_POST['email']);
-    $password = trim($_POST['password']);
+                <form action="process_login.php" method="POST">
+                    <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
 
-    $stmt = $conn->prepare("
-        SELECT * FROM users WHERE email=?
-    ");
+                    <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
 
-    $stmt->execute([$email]);
+                    <button class="btn btn-dark w-100">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if($user && password_verify($password, $user['password'])) {
-
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['fullname'] = $user['fullname'];
-
-        header("Location: ../dashboard.php");
-        exit;
-
-    } else {
-        echo "Invalid Email or Password";
-    }
-}
-
-?>
+<?php include('../includes/footer.php'); ?>

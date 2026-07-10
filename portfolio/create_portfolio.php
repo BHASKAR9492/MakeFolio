@@ -1,74 +1,38 @@
-<?php
-
-require '../includes/auth_check.php';
-
-?>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Portfolio</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-
-<body>
+<?php include('../includes/auth_check.php'); ?>
+<?php include('../includes/header.php'); ?>
 
 <div class="container mt-5">
+    <div class="card shadow p-5">
 
-    <h2>Create Portfolio</h2>
+        <h2>Create Portfolio</h2>
 
-    <form action="save_portfolio.php" method="POST">
+        <form action="save_portfolio.php" method="POST" enctype="multipart/form-data">
 
-        <input type="text"
-               name="title"
-               class="form-control mb-3"
-               placeholder="Portfolio Title"
-               required>
+            <input type="text" name="name" class="form-control mb-3" placeholder="Name" required>
 
-        <textarea
-            name="bio"
-            class="form-control mb-3"
-            placeholder="About You"
-            required></textarea>
+            <textarea name="about" class="form-control mb-3" placeholder="About"></textarea>
 
-        <textarea
-            name="skills"
-            class="form-control mb-3"
-            placeholder="Skills"
-            required></textarea>
+            <textarea name="purpose" class="form-control mb-3" placeholder="Purpose"></textarea>
 
-        <textarea
-            name="projects"
-            class="form-control mb-3"
-            placeholder="Projects"
-            required></textarea>
+            <textarea name="projects" class="form-control mb-3" placeholder="Projects"></textarea>
 
-        <textarea
-            name="education"
-            class="form-control mb-3"
-            placeholder="Education"
-            required></textarea>
+            <textarea name="skills" class="form-control mb-3" placeholder="Skills"></textarea>
 
-        <select name="template_name" class="form-control mb-3">
+            <textarea name="education" class="form-control mb-3" placeholder="Education"></textarea>
 
-            <option value="template1">
-                Template 1
-            </option>
+            <input type="text" name="contact" class="form-control mb-3" placeholder="Contact">
 
-            <option value="template2">
-                Template 2
-            </option>
+            <input type="color" name="theme_color" class="form-control mb-3">
 
-        </select>
+            <input type="file" name="image" class="form-control mb-3" required>
 
-        <button class="btn btn-primary">
-            Save Portfolio
-        </button>
+            <button type="submit" class="btn btn-primary w-100">
+                Create Portfolio
+            </button>
 
-    </form>
+        </form>
 
+    </div>
 </div>
 
-</body>
-</html>
+<?php include('../includes/footer.php'); ?>
